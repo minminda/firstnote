@@ -8,7 +8,7 @@ interface Props {
 
 export default async function EditPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getPostBySlug(slug);
   if (!post) notFound();
 
   return <PostForm mode="edit" initialData={post} />;
