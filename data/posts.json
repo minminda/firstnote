@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "typescript-best-practices",
+    "title": "TypeScript 베스트 프랙티스: 더 안전한 코드 작성하기",
+    "date": "2026-02-27",
+    "excerpt": "TypeScript를 사용하면 런타임 오류를 컴파일 타임에 미리 발견할 수 있습니다. 실무에서 자주 쓰이는 TypeScript 패턴과 베스트 프랙티스를 알아봅니다.",
+    "tags": [
+      "TypeScript",
+      "JavaScript",
+      "개발"
+    ],
+    "content": "TypeScript는 JavaScript에 정적 타입 시스템을 추가한 언어입니다. 대규모 프로젝트에서 코드의 안정성과 유지보수성을 크게 향상시킵니다.\n\n## 1. 타입 vs 인터페이스\n\n객체 형태를 정의할 때는 `interface`를, 유니온 타입이나 교차 타입에는 `type`을 사용하는 것이 일반적입니다.\n\n```typescript\ninterface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\ntype Status = \"pending\" | \"active\" | \"inactive\";\n```\n\n## 2. 제네릭 활용\n\n재사용 가능한 컴포넌트나 함수를 만들 때 제네릭을 활용하면 타입 안전성을 유지할 수 있습니다.\n\n```typescript\nasync function fetchData<T>(url: string): Promise<T> {\n  const response = await fetch(url);\n  if (!response.ok) throw new Error(\"Network error\");\n  return response.json() as Promise<T>;\n}\n```\n\n## 3. Discriminated Union\n\n복잡한 상태를 표현할 때 판별 유니온 패턴이 매우 유용합니다.\n\n```typescript\ntype RequestState<T> =\n  | { status: \"idle\" }\n  | { status: \"loading\" }\n  | { status: \"success\"; data: T }\n  | { status: \"error\"; message: string };\n```\n\n## 마치며\n\nTypeScript를 처음 도입할 때는 다소 불편할 수 있지만, 장기적으로는 버그를 줄이고 코드 품질을 높이는 데 큰 도움이 됩니다."
+  },
+  {
+    "slug": "tailwind-css-tips",
+    "title": "Tailwind CSS 실전 팁: 생산성을 높이는 10가지 방법",
+    "date": "2026-02-23",
+    "excerpt": "Tailwind CSS는 유틸리티 퍼스트 CSS 프레임워크입니다. 올바르게 사용하면 개발 속도를 크게 향상시킬 수 있습니다. 실무에서 유용한 팁들을 알아봅니다.",
+    "tags": [
+      "Tailwind CSS",
+      "CSS",
+      "디자인"
+    ],
+    "content": "Tailwind CSS는 미리 정의된 유틸리티 클래스를 조합하여 스타일을 적용하는 방식의 CSS 프레임워크입니다. 처음에는 클래스명이 많아 코드가 지저분해 보일 수 있지만, 익숙해지면 매우 강력한 도구입니다.\n\n## 1. clsx와 함께 사용하기\n\n조건부 클래스 적용 시 `clsx` 또는 `cn` 유틸리티를 활용하면 코드가 깔끔해집니다.\n\n```typescript\nimport { clsx } from \"clsx\";\n\nconst Button = ({ variant, disabled }) => (\n  <button\n    className={clsx(\n      \"px-4 py-2 rounded-lg font-medium\",\n      variant === \"primary\" && \"bg-blue-500 text-white\",\n      disabled && \"opacity-50 cursor-not-allowed\"\n    )}\n  >\n    클릭\n  </button>\n);\n```\n\n## 2. 다크모드 설정\n\n`tailwind.config.ts`에서 `darkMode: \"class\"`를 설정하면 클래스 기반 다크모드를 사용할 수 있습니다.\n\n```typescript\nexport default {\n  darkMode: \"class\",\n};\n```\n\n## 3. 커스텀 색상 정의\n\n브랜드 색상을 `tailwind.config.ts`에 추가하면 일관된 디자인을 유지할 수 있습니다.\n\n## 4. 반응형 디자인\n\nTailwind의 반응형 접두사를 활용하면 미디어 쿼리 없이 반응형 레이아웃을 만들 수 있습니다.\n\n```html\n<div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">\n  <!-- 모바일: 1열, 태블릿: 2열, 데스크탑: 3열 -->\n</div>\n```\n\n## 마치며\n\nTailwind CSS는 처음에는 낯설지만, 한번 익숙해지면 다시 일반 CSS로 돌아가기 어렵습니다."
+  },
+  {
+    "slug": "getting-started-with-nextjs",
+    "title": "Next.js 시작하기: 현대적인 웹 개발의 첫걸음",
+    "date": "2026-02-20",
+    "excerpt": "Next.js는 React 기반의 풀스택 웹 프레임워크입니다. 서버 사이드 렌더링, 정적 사이트 생성, API 라우트 등 강력한 기능을 기본으로 제공합니다.",
+    "tags": [
+      "Next.js",
+      "React",
+      "웹개발"
+    ],
+    "content": "Next.js는 Vercel이 만든 React 기반의 풀스택 웹 프레임워크입니다. 2016년 첫 출시 이후 꾸준히 발전하여 현재 웹 개발 생태계에서 가장 인기 있는 프레임워크 중 하나가 되었습니다.\n\n## 왜 Next.js인가?\n\n일반적인 Create React App과 달리 Next.js는 다양한 렌더링 전략을 지원합니다.\n\n- **SSR (Server-Side Rendering)**: 매 요청마다 서버에서 HTML을 생성합니다.\n- **SSG (Static Site Generation)**: 빌드 타임에 HTML을 미리 생성합니다.\n- **ISR (Incremental Static Regeneration)**: 정적 페이지를 주기적으로 재생성합니다.\n- **CSR (Client-Side Rendering)**: 브라우저에서 렌더링합니다.\n\n## App Router\n\nNext.js 13부터 도입된 App Router는 React Server Components를 기반으로 합니다. 파일 시스템 기반 라우팅을 사용하며, `app` 디렉토리 안에 폴더를 만들면 자동으로 라우트가 생성됩니다.\n\n## 시작하기\n\n아래 명령어로 새 Next.js 프로젝트를 만들 수 있습니다.\n\n```bash\nnpx create-next-app@latest my-app\n```\n\nNext.js는 TypeScript, ESLint, Tailwind CSS 등을 기본으로 설정해주므로 별도의 설정 없이 바로 개발을 시작할 수 있습니다.\n\n## 마치며\n\nNext.js는 개발자 경험과 성능 두 마리 토끼를 모두 잡은 프레임워크입니다. 복잡한 설정 없이도 프로덕션 수준의 애플리케이션을 빠르게 개발할 수 있습니다."
+  },
+  {
+    "slug": "asdasdasdadsasdasd",
+    "title": "asdas",
+    "date": "2026-02-27",
+    "excerpt": "asdasda",
+    "content": "sdasdasdasdasasdasd",
+    "tags": []
+  }
+]
